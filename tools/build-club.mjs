@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { CLUB } from '../server/club.js';
 import { CLUB_PAGES, keyOf } from '../server/club-content.js';
 import { pageMain } from '../server/club-pages.js';
+import { HOME, SEO, headTags, robotsTxt, sitemapXml } from '../server/seo.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const D = CLUB.DEFAULTS;
@@ -70,7 +71,7 @@ function write(file, title, description, bodyClass, main, extraHead = '') {
 
 // --- Home -------------------------------------------------------------------
 const h = D.home;
-write('index.html', CLUB.title, 'Dnamo Football Club is a San Francisco youth soccer club with programs for every level, from Microsoccer to Travel teams.', 'home', `<section class="dark">
+write('index.html', HOME.title, HOME.description, 'home', `<section class="dark">
   <div class="hero2">
     <!-- Hero slideshow: the photos cross-fade in turn (script.js). More can be added in the admin; a video link there replaces them. -->
     <div class="heromedia" role="img" aria-label="Dnamo players and coaches training on pitches in San Francisco">
@@ -107,12 +108,16 @@ write('index.html', CLUB.title, 'Dnamo Football Club is a San Francisco youth so
     <a class="btn" data-link="home.joinButton" href="${esc(h.joinButton.href)}">${esc(h.joinButton.label)}</a>
   </div>
 </section>
-`);
+`, headTags('home', HOME.title, HOME.description));
 
 // --- Every other page -------------------------------------------------------
 for (const p of CLUB_PAGES) {
   const c = D[keyOf(p.slug)];
-  write(p.slug + '.html', `${c.title} | ${CLUB.title}`, c.lead || c.title, '', pageMain(p.slug, D));
+  const [title, description] = SEO[p.slug] || [`${c.title} | ${CLUB.title}`, c.lead || c.title];
+  if (!SEO[p.slug]) console.warn('no search title and description written for ' + p.slug + ' (server/seo.js)');
+  if (title.length > 62) console.warn('long title (' + title.length + '): ' + title);
+  if (description.length > 165) console.warn('long description (' + description.length + '): ' + p.slug);
+  write(p.slug + '.html', title, description, '', pageMain(p.slug, D), headTags(p.slug, title, description));
 }
 
 // --- Page not found ------------------------------------------------------------
@@ -123,4 +128,8 @@ write('404.html', 'Page not found | ' + CLUB.title, 'Page not found.', '', `<sec
   <div class="row-wrap g12 club-btns"><a class="btn" href="/">Back to the home page</a><a class="btn s" href="programs.html">Our programs</a></div>
 </section>
 `, '\n<base href="/">\n<meta name="robots" content="noindex">');
-console.log('wrote public/: index.html, 404.html and ' + CLUB_PAGES.length + ' pages');
+
+// --- For search engines ------------------------------------------------------------
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt());
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml());
+console.log('wrote public/: index.html, 404.html, ' + CLUB_PAGES.length + ' pages, robots.txt and sitemap.xml');

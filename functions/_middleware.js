@@ -8,7 +8,20 @@ import { savedContent, serveMedia, siteFor } from '../server/content.js';
 import { activePopups } from '../server/popups.js';
 import { pageFile, render } from '../server/render.js';
 
+// The address the club publishes the site at is dnamofc.com. The same pages also answer at the free *.pages.dev
+// addresses Cloudflare gives every project and every preview deployment; those are told to search engines not to
+// index them, so Google keeps one copy of the site (at the real address) instead of competing copies.
 export async function onRequest(context) {
+  const res = await handle(context);
+  let host = '';
+  try { host = new URL(context.request.url).hostname; } catch (e) { /* not a web address */ }
+  if (!host.endsWith('.pages.dev')) return res;
+  const headers = new Headers(res.headers);
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+async function handle(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const path = url.pathname;
