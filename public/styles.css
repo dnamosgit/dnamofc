@@ -491,6 +491,15 @@ html[data-splash-key] .splash{background:#000}
 /* Club site: photos have square corners; the row of sister pages is centred */
 [data-site="club"] .shot,[data-site="club"] .gallery img,[data-site="club"] .gallery.insta a,[data-site="club"] .coach img{border-radius:0}
 .club-chips nav{justify-content:center}
+/* On tablets and phones the page-link pills sit in a tidy grid: equal width, equal height, same rows */
+@media (max-width:1000px){
+  .club-chips nav.row-wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .club-chips .sub{width:100%;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;line-height:1.25}
+}
+@media (max-width:640px){
+  .club-chips nav.row-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .club-chips nav.row-wrap>a:last-child:nth-child(odd){grid-column:1/-1}
+}
 /* Coaches: cards in rows of four. Selecting one opens it across the row, with the profile under the name. */
 .coaches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;grid-auto-flow:dense}
 .coach{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:border-color .25s ease,box-shadow .25s ease}
