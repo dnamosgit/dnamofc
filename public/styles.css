@@ -165,9 +165,14 @@ figure.card::before{content:"\201C";display:block;height:44px;font:700 96px/.85 
 .heromedia video,.heromedia img{display:block;width:100%;height:100%;object-fit:cover}
 /* A video link set in the admin replaces the slideshow. A YouTube or Vimeo player is sized to cover the area. */
 .heromedia video{position:absolute;inset:0}
-.heromedia iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
-/* the phone video is tall (9:16), so it is sized to cover the other way round */
-.heromedia.phonevideo iframe{width:max(100%,56.25vh);height:max(100%,177.78vw)}
+/* A video player draws the picture at the video's own shape (--ar = width / height, set by the server;
+   widescreen unless told otherwise). Sizing the player to that shape, at least as big as the hero both
+   ways, makes the video cover the hero edge to edge on any screen, like a background photo. */
+.heromedia{container-type:size}
+.heromedia iframe{--ar:1.7778;position:absolute;top:50%;left:50%;width:max(100%,calc(100vh * var(--ar)));height:max(100%,calc(100vw / var(--ar)));transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none}
+@supports (width:1cqw){.heromedia iframe{width:max(100cqw,calc(100cqh * var(--ar)));height:max(100cqh,calc(100cqw / var(--ar)))}}
+/* the phone video is assumed tall (9:16) until its real shape is known */
+.heromedia.phonevideo iframe{--ar:.5625}
 /* Slideshow: the photos are stacked and cross-fade (any number of them). Without motion only the first one shows. */
 .heromedia img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 0s 1.6s}
 .heromedia img:first-child{opacity:1}

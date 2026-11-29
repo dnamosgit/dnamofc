@@ -34,7 +34,7 @@ Anything saved in the admin overrides the defaults in these files.
 The page definitions are needed by **both** projects (the admin edits them, this project shows them),
 so these files must be identical in both:
 
-`server/club.js`, `server/club-content.js`, `server/club-pages.js`, `server/instagram.js`,
+`server/club.js`, `server/club-content.js`, `server/club-pages.js`, `server/instagram.js`, `server/video.js`,
 `server/valid.js`, `server/time.js`
 
 This project is the master. Make the change here, then:

@@ -60,24 +60,26 @@ const LISTS = {
 // The home page's background video. A YouTube or Vimeo link becomes a muted, looping
 // player; anything else is treated as a video file. The first slide stays underneath
 // as the picture shown while the video loads.
-function playerHtml(url, poster) {
-  const frame = (src) => `<iframe src="${src}" title="Background video" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe>`;
+// ratio is the video's width divided by its height (0 when unknown); the player is sized to it so it covers the screen.
+function playerHtml(url, poster, ratio) {
+  const shape = ratio > 0 ? ` style="--ar:${Number(ratio)}"` : '';
+  const frame = (src) => `<iframe src="${src}"${shape} title="Background video" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe>`;
   let m = url.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
   if (m) return frame(`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=${m[1]}&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;disablekb=1`);
-  m = url.match(/^https:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (m) return frame(`https://player.vimeo.com/video/${m[1]}?background=1&amp;autoplay=1&amp;muted=1&amp;loop=1`);
+  m = url.match(/^https:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]{6,20}))?/i);
+  if (m) return frame(`https://player.vimeo.com/video/${m[1]}?${m[2] ? 'h=' + m[2] + '&amp;' : ''}background=1&amp;autoplay=1&amp;muted=1&amp;loop=1`);
   return `<video src="${esc(url)}" poster="${esc(poster)}" autoplay muted loop playsinline preload="metadata"></video>`;
 }
 
 const stillHtml = (poster) => `<img src="${esc(poster)}" alt="" style="animation:none;opacity:1">`;
 
 // One video for every screen: the picture, then the player.
-const videoHtml = (url, poster) => stillHtml(poster) + playerHtml(url, poster);
+const videoHtml = (url, poster, ratio) => stillHtml(poster) + playerHtml(url, poster, ratio);
 
 // A separate video for phones: both players wait inside <template> tags, which load nothing.
 // script.js puts the right one in place for the screen, so a visitor only downloads one.
-const twoVideosHtml = (desktop, phone, poster) => stillHtml(poster)
-  + `<template data-hero="desktop">${playerHtml(desktop, poster)}</template><template data-hero="phone">${playerHtml(phone, poster)}</template>`;
+const twoVideosHtml = (desktop, phone, poster, ratios) => stillHtml(poster)
+  + `<template data-hero="desktop">${playerHtml(desktop, poster, ratios.video)}</template><template data-hero="phone">${playerHtml(phone, poster, ratios.videoPhone)}</template>`;
 
 export function render(response, saved, pathname, popups = [], tpl, live = null) {
   const { identity, header, footer, photos } = saved;
@@ -148,7 +150,8 @@ export function render(response, saved, pathname, popups = [], tpl, live = null)
     const poster = (photos && photos.hero1) || '/hero-1.jpg';
     const phone = saved.home.videoPhone;
     rw.on('.heromedia', { element(el) {
-      el.setInnerContent(phone ? twoVideosHtml(saved.home.video, phone, poster) : videoHtml(saved.home.video, poster), { html: true });
+      const ratios = (live && live.ratios) || {};
+      el.setInnerContent(phone ? twoVideosHtml(saved.home.video, phone, poster, ratios) : videoHtml(saved.home.video, poster, ratios.video), { html: true });
     } });
   } else if (photos && photos.extra && photos.extra.length) {
     // Photos added to the slideshow follow the built-in slides
