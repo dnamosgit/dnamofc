@@ -7,6 +7,7 @@ import { notFound } from '../server/assets.js';
 import { savedContent, serveMedia, siteFor } from '../server/content.js';
 import { activePopups } from '../server/popups.js';
 import { pageFile, render } from '../server/render.js';
+import { handleTrack, withTracker } from '../server/track.js';
 
 // The address the club publishes the site at is dnamofc.com. The same pages also answer at the free *.pages.dev
 // addresses Cloudflare gives every project and every preview deployment; those are told to search engines not to
@@ -29,6 +30,12 @@ async function handle(context) {
   // Files the admin used to keep here are never served.
   if (path === '/_adm' || path.startsWith('/_adm/')) return page(context, url, await notFound(env, url));
 
+  // Visitor counting: the script (/t.js) reports here. See server/track.js.
+  if (path === '/_t' && request.method === 'POST') {
+    const site = env.DB ? await siteFor(env).catch(() => null) : null;
+    return handleTrack(context, site && site.id);
+  }
+
   const media = path.match(/^\/media\/([0-9a-f]{24})$/);
   if (media && env.DB && request.method === 'GET') {
     return (await serveMedia(context, media[1])) || page(context, url, await notFound(env, url));
@@ -49,6 +56,10 @@ async function handle(context) {
 // Apply saved admin content to an HTML response. If anything goes wrong
 // (for example the database is unreachable) the original page is served.
 async function page(context, url, response) {
+  return withTracker(await showPage(context, url, response));
+}
+
+async function showPage(context, url, response) {
   const { request, env } = context;
   if (request.method !== 'GET' || !env.DB) return response;
   if (!(response.headers.get('Content-Type') || '').includes('text/html')) return response;
