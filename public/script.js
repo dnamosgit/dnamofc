@@ -159,6 +159,16 @@
   /* Home hero slideshow: the photos take turns, cross-fading. Works for any number of photos.
      Without motion (or with a single photo) the first one simply stays. */
   var heroMedia = document.querySelector('.heromedia');
+  /* A separate hero video for phones: the page carries both players inside <template> tags (they
+     load nothing); only the one that fits this screen is put in place. */
+  if (heroMedia) {
+    var phoneScreen = window.matchMedia('(max-width: 700px)').matches;
+    var heroTpl = heroMedia.querySelector('template[data-hero="' + (phoneScreen ? 'phone' : 'desktop') + '"]');
+    if (heroTpl) {
+      if (phoneScreen) heroMedia.classList.add('phonevideo');
+      heroMedia.appendChild(heroTpl.content.cloneNode(true));
+    }
+  }
   var slides = heroMedia ? heroMedia.querySelectorAll('img[data-slot], img[data-extra]') : [];
   if (slides.length > 1 && !reduceMotion) {
     var slideNow = 0;

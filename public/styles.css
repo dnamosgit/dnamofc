@@ -166,6 +166,8 @@ figure.card::before{content:"\201C";display:block;height:44px;font:700 96px/.85 
 /* A video link set in the admin replaces the slideshow. A YouTube or Vimeo player is sized to cover the area. */
 .heromedia video{position:absolute;inset:0}
 .heromedia iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+/* the phone video is tall (9:16), so it is sized to cover the other way round */
+.heromedia.phonevideo iframe{width:max(100%,56.25vh);height:max(100%,177.78vw)}
 /* Slideshow: the photos are stacked and cross-fade (any number of them). Without motion only the first one shows. */
 .heromedia img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 0s 1.6s}
 .heromedia img:first-child{opacity:1}
