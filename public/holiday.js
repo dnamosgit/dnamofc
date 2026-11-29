@@ -1,16 +1,21 @@
-/* DNAMO FC holiday popup with a spinning icon ring.
-   This is the supplied snippet (holiday-popup.html), moved into its own file so the site's content-security
-   policy accepts it. Its CSS is at the end of styles.css. The images are in /images/holiday/.
+/* DNAMO FC loading screen and holiday popup.
+   Based on the supplied snippet (holiday-popup.html), moved into its own file so the site's content-security
+   policy accepts it. Its CSS is in styles.css (.dh-screen). The images are in /images/holiday/.
+
+   On phones and tablets the site opens with a loading screen, once per visit: the club crest on a plain background.
+   On a holiday that same screen shows the crest inside a slowly spinning ring of holiday icons, in place of
+   the plain crest. On a computer there is no loading screen; on a holiday the same screen appears as a popup.
    It picks the holiday by date, shows once per visit, and closes on click, Escape, or after 3 seconds.
    Only the outer ring spins; the logo stays still.
+
    Additions the install notes ask for that the supplied snippet did not contain:
      - ?dnamo_holiday=<name> forces a holiday (and ignores the once-per-visit limit), for testing
      - Escape closes it
-   And two for this site: on phones and tablets it waits for the logo splash screen to finish, and while it is
-   up it sets window.dnamoHolidayBusy so the "Upcoming event" pop-up (popup.js) waits until it has closed. */
+   And for this site: while it is up it sets window.dnamoHolidayBusy so the "Upcoming event" pop-up (popup.js)
+   waits until it has closed. */
 (function () {
   var IMG_PATH = "/images/holiday/";
-  var SHOW_MS = 3000;               // how long the popup stays up (3 seconds, at the owner's request)
+  var SHOW_MS = 3000;               // how long the screen stays up (3 seconds, at the owner's request)
   var NAMES = ["christmas", "halloween", "thanksgiving", "new-year", "valentines", "st-patricks", "4th-of-july"];
   var d = new Date(), v = (d.getMonth() + 1) * 100 + d.getDate();
   function between(a, b) { return v >= a && v <= b; }   // dates as MMDD numbers
@@ -28,49 +33,84 @@
   try { forced = new URLSearchParams(window.location.search).get("dnamo_holiday"); } catch (e) {}
   if (forced && NAMES.indexOf(forced) > -1) pick = forced; else forced = null;
 
-  if (!pick) return;
-  if (!forced) {
-    try { if (sessionStorage.getItem("dnamoHolidaySeen")) return; sessionStorage.setItem("dnamoHolidaySeen", "1"); } catch (e) {}
+  // Is there a holiday screen to show? Once per visit, unless forced.
+  var holiday = !!pick;
+  if (holiday && !forced) {
+    try { if (sessionStorage.getItem("dnamoHolidaySeen")) holiday = false; } catch (e) {}
   }
 
+  // The loading screen is already in the page on phones and tablets (the stylesheet shows it at once)
+  var splash = document.querySelector(".splash");
+  var onSplash = !!splash && getComputedStyle(splash).display !== "none";
+
+  if (!onSplash && !holiday) return;
+  try {
+    if (holiday && !forced) sessionStorage.setItem("dnamoHolidaySeen", "1");
+    if (onSplash) sessionStorage.setItem("dnamoFcSplash", "1");
+  } catch (e) {}
+
   window.dnamoHolidayBusy = true;     // popup.js waits while this is true
-  var wrap = document.createElement("div");
-  wrap.id = "dnamo-holiday";
-  wrap.innerHTML =
-    '<div class="dh-stack">' +
-      '<img class="dh-ring" alt="" src="' + IMG_PATH + 'ring_' + pick + '.png">' +
-      '<img class="dh-logo" alt="DNAMO Football Club" src="' + IMG_PATH + 'logo.png">' +
-    '</div>';
+
+  var screen, stack, logo, ring = null;
+  if (onSplash) {
+    screen = splash;
+    stack = splash.querySelector(".dh-stack");
+    logo = splash.querySelector(".dh-logo");
+    if (holiday) {                    // the holiday crest replaces the plain one
+      logo.src = IMG_PATH + "logo.png";
+      logo.alt = "DNAMO Football Club";
+    }
+  } else {
+    screen = document.createElement("div");
+    screen.id = "dnamo-holiday";
+    screen.className = "dh-screen";
+    stack = document.createElement("div");
+    stack.className = "dh-stack";
+    logo = document.createElement("img");
+    logo.className = "dh-logo";
+    logo.alt = "DNAMO Football Club";
+    logo.src = IMG_PATH + "logo.png";
+    stack.appendChild(logo);
+    screen.appendChild(stack);
+  }
+  if (holiday) {                      // the ring sits behind the crest, so it comes first
+    ring = document.createElement("img");
+    ring.className = "dh-ring";
+    ring.alt = "";
+    ring.src = IMG_PATH + "ring_" + pick + ".png";
+    stack.insertBefore(ring, stack.firstChild);
+  }
+
   function onKey(e) { if (e.key === "Escape") close(); }
   function close() {
     document.removeEventListener("keydown", onKey);
     window.dnamoHolidayBusy = false;
-    wrap.classList.add("leaving");
-    setTimeout(function () { wrap.remove(); }, 600);
+    screen.classList.add("leaving");
+    setTimeout(function () {
+      if (onSplash) screen.classList.add("done"); else screen.remove();
+    }, 600);
   }
-  wrap.addEventListener("click", close);
+  screen.addEventListener("click", close);
 
-  // On phones and tablets the site opens with its logo screen; wait for it to clear first
-  function afterSplash(go) {
-    var tries = 0;
-    (function check() {
-      var s = document.querySelector(".splash");
-      if (s && getComputedStyle(s).display !== "none" && getComputedStyle(s).visibility !== "hidden" && tries++ < 40) {
-        setTimeout(check, 200);
-        return;
-      }
-      go();
-    })();
+  // Fade in once the pictures are in, so a half-loaded crest is never seen. A missing picture on the loading
+  // screen is skipped after 2.5 seconds; on a popup it simply stops the popup (it never leaves a blank screen).
+  var waiting = ring ? 2 : 1, started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    if (!onSplash) document.body.appendChild(screen);
+    document.addEventListener("keydown", onKey);
+    requestAnimationFrame(function () { screen.classList.add("show"); });
+    setTimeout(close, SHOW_MS);
   }
-
-  var logo = wrap.querySelector(".dh-logo");
-  logo.onerror = function () { window.dnamoHolidayBusy = false; };   // a missing image must never hold anything up
-  logo.onload = function () {
-    afterSplash(function () {
-      document.body.appendChild(wrap);
-      document.addEventListener("keydown", onKey);
-      requestAnimationFrame(function () { wrap.classList.add("show"); });
-      setTimeout(close, SHOW_MS);
-    });
-  };
+  function loaded() { if (--waiting <= 0) start(); }
+  function failed() {
+    if (onSplash) loaded(); else window.dnamoHolidayBusy = false;
+  }
+  [logo, ring].forEach(function (img) {
+    if (!img) return;
+    if (img.complete && img.naturalWidth > 0) loaded();
+    else { img.addEventListener("load", loaded); img.addEventListener("error", failed); }
+  });
+  if (onSplash) setTimeout(start, 2500);
 })();

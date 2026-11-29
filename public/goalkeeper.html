@@ -18,8 +18,9 @@ try{if(sessionStorage.getItem('dnamoFcSplash'))document.documentElement.classNam
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<!-- Logo splash: phones and tablets only, once per visit (see styles.css and script.js) -->
-<div class="splash" aria-hidden="true"><img data-slot="logo" src="/logo.jpg" alt="" width="447" height="447"></div>
+<!-- Loading screen: phones and tablets only, once per visit. The crest on a plain background; on a holiday it sits in
+     the spinning icon ring (see styles.css and holiday.js) -->
+<div class="splash dh-screen" aria-hidden="true"><div class="dh-stack"><img class="dh-logo" data-slot="logo" src="/logo.jpg" alt="" width="447" height="447"></div></div>
 <div class="prog"></div>
 
 <header class="site-header">

@@ -346,14 +346,15 @@ html{scroll-behavior:smooth}
 }
 }
 
-/* Logo splash on phones and tablets (any touch device, or any narrow screen).
-   script.js fades it out once the logo has loaded; the animation is the no-JS fallback. */
-.splash{display:none}
+/* Loading screen: on phones and tablets (any touch device, or any narrow screen) the site opens with the crest on a
+   plain background, once per visit. On a holiday the crest sits inside the spinning icon ring (see the holiday
+   rules below and public/holiday.js). The animation is only the fallback that clears it if the script never runs. */
 @keyframes splash-out{to{opacity:0;visibility:hidden}}
+.splash{display:none}
 @media (max-width:1100px),(pointer:coarse){
-.splash{display:flex;position:fixed;inset:0;z-index:100;background:#fff;align-items:center;justify-content:center;animation:splash-out 1.4s ease 3s forwards}
-.splash img{display:block;width:min(56vw,280px);height:auto;border-radius:50%}
-.splash.done{animation:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+.splash{display:flex;animation:splash-out .6s ease 4.6s forwards}
+}
+.splash.done{display:none}
 .no-splash .splash{display:none}
 }
 
@@ -444,7 +445,6 @@ h2.h,.band h2.h{font-size:28px}
 /* Dnamo Football Club pages (public/fc) */
 .brand{align-items:center}
 .brand-logo{display:block;flex:none;width:38px;height:38px;margin-right:.35em;border-radius:50%;object-fit:cover}
-html[data-splash-key] .splash{background:#000}
 .dir .lic{display:block;margin-top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
 .gallery.insta a{display:block;overflow:hidden;border-radius:6px}
 .gallery.insta img{aspect-ratio:1;border-radius:0;transition:transform .4s ease}
@@ -593,22 +593,23 @@ button.coach-head{cursor:pointer}
 }
 @media (min-width:1101px){.droptoggle{display:none}}
 
-/* Holiday popup (public/holiday.js): the supplied snippet's styles, changed at the owner's request.
-   The screen covers the site completely from the first moment (nothing of the site shows through), then the
-   crest and ring fade in slowly. It follows the site's light / dark mode: black in dark mode (the club's default,
-   with the line-drawing ring inverted to white so it shows), white in light mode (ring as drawn, in black). */
-#dnamo-holiday{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+/* The loading screen and the holiday popup (public/holiday.js): the supplied snippet's styles, changed at the owner's
+   request. The screen covers the site completely from the first moment (nothing of the site shows through), then the
+   crest (and the ring, on a holiday) fade in slowly. It follows the site's light / dark mode: black in dark mode (the
+   club's default, with the line-drawing ring inverted to white so it shows), white in light mode (ring as drawn). */
+.dh-screen{position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;
   background:#fff;opacity:1;transition:opacity .6s;cursor:pointer}
-:root[data-theme="dark"] #dnamo-holiday{background:#000}
-#dnamo-holiday.leaving{opacity:0}
-#dnamo-holiday .dh-stack{position:relative;width:min(85vw,560px);aspect-ratio:1/1;
+#dnamo-holiday{display:flex}
+:root[data-theme="dark"] .dh-screen{background:#000}
+.dh-screen.leaving{opacity:0}
+.dh-screen .dh-stack{position:relative;width:min(85vw,560px);aspect-ratio:1/1;
   opacity:0;transform:scale(.9);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.9,.3,1)}
-#dnamo-holiday.show .dh-stack{opacity:1;transform:scale(1)}
-#dnamo-holiday img{position:absolute;display:block}
+.dh-screen.show .dh-stack{opacity:1;transform:scale(1)}
+.dh-screen img{position:absolute;display:block}
 /* the ring fills the box and spins */
-#dnamo-holiday .dh-ring{inset:0;width:100%;height:100%;animation:dh-spin 40s linear infinite}
-:root[data-theme="dark"] #dnamo-holiday .dh-ring{filter:invert(1)}
+.dh-screen .dh-ring{inset:0;width:100%;height:100%;animation:dh-spin 40s linear infinite}
+:root[data-theme="dark"] .dh-screen .dh-ring{filter:invert(1)}
 /* the logo is 70.8% of the ring's width, centred, and never moves */
-#dnamo-holiday .dh-logo{width:70.83%;height:70.83%;left:14.585%;top:14.585%}
+.dh-screen .dh-logo{width:70.83%;height:70.83%;left:14.585%;top:14.585%;border-radius:50%}
 @keyframes dh-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#dnamo-holiday .dh-ring{animation:none}#dnamo-holiday .dh-stack{transition:opacity .6s ease}}
+@media (prefers-reduced-motion:reduce){.dh-screen .dh-ring{animation:none}.dh-screen .dh-stack{transition:opacity .6s ease}}
