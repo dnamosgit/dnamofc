@@ -526,7 +526,13 @@ button.coach-head{cursor:pointer}
 /* An introduction with a table in it: the photo is as tall as the text and table beside it */
 .club-top.merged{align-items:stretch}
 .club-top.merged .shot{height:auto;min-height:400px;align-self:stretch}
+/* ...or, with no photo, one centred column */
+.club-top.centered>div{max-width:860px;margin:0 auto;text-align:center}
+.club-top.centered .prose{margin-bottom:0}
+.club-top.centered .club-btns{justify-content:center}
+.club-top.centered .rw{text-align:left}
 .club-top .club-sec.merged{margin-top:34px}
+.club-top.centered .club-sec.merged{margin-top:30px}
 .club-top .club-sec.merged .rows{max-width:none}
 @media (max-width:900px){.club-top.merged .shot{order:-1;height:260px;min-height:0;align-self:auto}}
 .club-top:not(.split2)>div{max-width:820px}
