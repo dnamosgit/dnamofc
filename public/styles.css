@@ -532,7 +532,8 @@ button.coach-head{cursor:pointer}
 .club-top.merged .shot{height:auto;min-height:400px;align-self:stretch}
 /* ...or, with no photo, one centred column */
 .club-top.centered>div{max-width:860px;margin:0 auto;text-align:center}
-.club-top.centered .prose{margin-bottom:0}
+.club-top.centered.merged .prose{margin-bottom:0}
+.club-top.centered .facts{margin-left:auto;margin-right:auto}
 .club-top.centered .club-btns{justify-content:center}
 .club-top.centered .rw{text-align:left}
 .club-top .club-sec.merged{margin-top:34px}
