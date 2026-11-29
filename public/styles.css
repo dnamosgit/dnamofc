@@ -460,6 +460,10 @@ html[data-splash-key] .splash{background:#000}
 .pagehero img{position:absolute;left:0;top:-10%;z-index:-2;width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--drift,0px),0);will-change:transform}
 .pagehero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,rgba(0,0,0,.15)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
 .ph-in{width:100%;padding-top:130px;padding-bottom:44px}
+/* Banner heights chosen in the admin (standard is the rule above) */
+.pagehero.bh-compact{min-height:250px}
+.pagehero.bh-tall{min-height:min(72vh,660px)}
+.pagehero.bh-xl{min-height:min(90vh,840px)}
 .pagehero .eyebrow{color:#fff;opacity:.8}
 .pagehero h1.h{font-size:60px;max-width:860px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .pagehero h1.h::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--red);margin-top:18px}
@@ -483,7 +487,7 @@ html[data-splash-key] .splash{background:#000}
 }
 @keyframes ph-in{from{scale:1.1;opacity:.4}to{scale:1;opacity:1}}
 @media (max-width:900px){.sec-split{grid-template-columns:1fr;gap:28px}.sec-split.flip>div{order:0}.pagehero h1.h{font-size:44px}.ph-in{padding-top:110px;padding-bottom:32px}.club-top{padding-bottom:56px}}
-@media (max-width:640px){.pagehero{min-height:300px}.pagehero h1.h{font-size:34px}.ph-lead{font-size:16px}.mq-dark::before,.mq-dark::after{width:16%}.marquee.mq-dark{padding:18px 0}}
+@media (max-width:640px){.pagehero{min-height:300px}.pagehero.bh-compact{min-height:230px}.pagehero.bh-tall{min-height:440px}.pagehero.bh-xl{min-height:540px}.pagehero h1.h{font-size:34px}.ph-lead{font-size:16px}.mq-dark::before,.mq-dark::after{width:16%}.marquee.mq-dark{padding:18px 0}}
 /* Club site: photos have square corners; the row of sister pages is centred */
 [data-site="club"] .shot,[data-site="club"] .gallery img,[data-site="club"] .gallery.insta a,[data-site="club"] .coach img{border-radius:0}
 .club-chips nav{justify-content:center}
