@@ -189,7 +189,9 @@ figure.card::before{content:"\201C";display:block;height:44px;font:700 96px/.85 
 .herotx{width:100%;padding:150px 32px 104px max(32px,calc((100vw - 1320px)/2))}
 .herotx h1.h{font-size:76px;max-width:720px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .herotx h1.h::after{content:"";display:block;width:72px;height:4px;border-radius:4px;background:var(--red);margin-top:20px}
-.herotx .kicker{margin:0 0 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.8;font-weight:600}
+.herotx .kicker{margin:0 0 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:700}
+/* the season part ("2026 Season") is glowing red text; the rest of the line stays white */
+.herotx .kicker .k-red{color:#ff3b3b;text-shadow:0 0 6px rgba(255,59,59,.9),0 0 18px rgba(235,35,35,.65),0 0 36px rgba(235,35,35,.35);animation:kicker-glow 3.6s ease-in-out infinite}
 .herotx .intro{margin:20px 0 28px;font-size:17px;color:#fff;opacity:.9;max-width:min(100%,820px)}
 .herocue{position:absolute;left:50%;bottom:22px;width:1px;height:48px;background:rgba(255,255,255,.28);overflow:hidden}
 .herocue::after{content:"";position:absolute;left:0;top:0;width:100%;height:40%;background:#fff}
@@ -322,6 +324,8 @@ html{scroll-behavior:smooth}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .herotx>*{animation:up .7s ease both}
+@keyframes kicker-glow{0%,100%{text-shadow:0 0 6px rgba(255,59,59,.9),0 0 18px rgba(235,35,35,.65),0 0 36px rgba(235,35,35,.35)}50%{text-shadow:0 0 9px rgba(255,90,90,1),0 0 26px rgba(235,35,35,.85),0 0 52px rgba(235,35,35,.5)}}
+@media (prefers-reduced-motion:reduce){.herotx .kicker .k-red{animation:none}}
 .herotx>:nth-child(2){animation-delay:.08s}
 .herotx>:nth-child(3){animation-delay:.16s}
 .herotx>:nth-child(4){animation-delay:.24s}
@@ -589,17 +593,22 @@ button.coach-head{cursor:pointer}
 }
 @media (min-width:1101px){.droptoggle{display:none}}
 
-/* Holiday popup (public/holiday.js): the supplied snippet's styles, unchanged. */
+/* Holiday popup (public/holiday.js): the supplied snippet's styles, changed at the owner's request.
+   The screen covers the site completely from the first moment (nothing of the site shows through), then the
+   crest and ring fade in slowly. It follows the site's light / dark mode: black in dark mode (the club's default,
+   with the line-drawing ring inverted to white so it shows), white in light mode (ring as drawn, in black). */
 #dnamo-holiday{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.94);opacity:0;transition:opacity .5s;cursor:pointer}
-#dnamo-holiday.show{opacity:1}
+  background:#fff;opacity:1;transition:opacity .6s;cursor:pointer}
+:root[data-theme="dark"] #dnamo-holiday{background:#000}
+#dnamo-holiday.leaving{opacity:0}
 #dnamo-holiday .dh-stack{position:relative;width:min(85vw,560px);aspect-ratio:1/1;
-  transform:scale(.85);transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
-#dnamo-holiday.show .dh-stack{transform:scale(1)}
+  opacity:0;transform:scale(.9);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.9,.3,1)}
+#dnamo-holiday.show .dh-stack{opacity:1;transform:scale(1)}
 #dnamo-holiday img{position:absolute;display:block}
 /* the ring fills the box and spins */
 #dnamo-holiday .dh-ring{inset:0;width:100%;height:100%;animation:dh-spin 40s linear infinite}
+:root[data-theme="dark"] #dnamo-holiday .dh-ring{filter:invert(1)}
 /* the logo is 70.8% of the ring's width, centred, and never moves */
 #dnamo-holiday .dh-logo{width:70.83%;height:70.83%;left:14.585%;top:14.585%}
 @keyframes dh-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#dnamo-holiday .dh-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){#dnamo-holiday .dh-ring{animation:none}#dnamo-holiday .dh-stack{transition:opacity .6s ease}}

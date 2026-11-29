@@ -21,6 +21,25 @@
     if (waits > 0 && splashKey) window.addEventListener('load', hideSplash);
   }
 
+  /* The season line on the home page ("2026 Season · San Francisco") follows the calendar: its year is
+     the current year on the visitor's own clock, so it changes by itself on January 1. A range such as
+     "2026-27" is left alone. The season part (everything before the dot) is shown in glowing red,
+     the rest stays white. */
+  var seasonLine = document.querySelector('.herotx .kicker');
+  if (seasonLine) {
+    var thisYear = String(new Date().getFullYear());
+    var lineText = seasonLine.textContent.replace(/\b20\d\d\b(?!\s*[-\u2013\/]\s*\d)/, thisYear);
+    var dot = lineText.indexOf('\u00b7');
+    var redPart = dot > 0 ? lineText.slice(0, dot).trim() : lineText;
+    var whitePart = dot > 0 ? lineText.slice(dot) : '';
+    var red = document.createElement('span');
+    red.className = 'k-red';
+    red.textContent = redPart;
+    seasonLine.textContent = '';
+    seasonLine.appendChild(red);
+    if (whitePart) seasonLine.appendChild(document.createTextNode(' ' + whitePart));
+  }
+
   /* Light / dark mode. The choice is remembered on this device, per site
      (the pages carry data-theme-key); this site starts dark.
      The inline script in <head> applies a saved choice before the page paints. */

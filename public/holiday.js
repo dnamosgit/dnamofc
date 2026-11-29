@@ -1,7 +1,7 @@
 /* DNAMO FC holiday popup with a spinning icon ring.
    This is the supplied snippet (holiday-popup.html), moved into its own file so the site's content-security
    policy accepts it. Its CSS is at the end of styles.css. The images are in /images/holiday/.
-   It picks the holiday by date, shows once per visit, and closes on click, Escape, or after 6 seconds.
+   It picks the holiday by date, shows once per visit, and closes on click, Escape, or after 3 seconds.
    Only the outer ring spins; the logo stays still.
    Additions the install notes ask for that the supplied snippet did not contain:
      - ?dnamo_holiday=<name> forces a holiday (and ignores the once-per-visit limit), for testing
@@ -10,7 +10,7 @@
    up it sets window.dnamoHolidayBusy so the "Upcoming event" pop-up (popup.js) waits until it has closed. */
 (function () {
   var IMG_PATH = "/images/holiday/";
-  var SHOW_MS = 6000;               // how long the popup stays up
+  var SHOW_MS = 3000;               // how long the popup stays up (3 seconds, at the owner's request)
   var NAMES = ["christmas", "halloween", "thanksgiving", "new-year", "valentines", "st-patricks", "4th-of-july"];
   var d = new Date(), v = (d.getMonth() + 1) * 100 + d.getDate();
   function between(a, b) { return v >= a && v <= b; }   // dates as MMDD numbers
@@ -45,8 +45,8 @@
   function close() {
     document.removeEventListener("keydown", onKey);
     window.dnamoHolidayBusy = false;
-    wrap.classList.remove("show");
-    setTimeout(function () { wrap.remove(); }, 500);
+    wrap.classList.add("leaving");
+    setTimeout(function () { wrap.remove(); }, 600);
   }
   wrap.addEventListener("click", close);
 
