@@ -518,10 +518,11 @@ button.coach-head{cursor:pointer}
 .club-top .prose{margin-bottom:28px}
 .club-top:not(.split2)>div{max-width:820px}
 .club-btns{margin-top:4px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
-.facts div{min-width:128px;padding:12px 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card)}
-.facts dt{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow)}
-.facts dd{margin:4px 0 0;font:600 19px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(110px,1fr);width:max-content;max-width:100%;margin:0 0 24px;border:1px solid var(--line-strong);background:var(--card)}
+.facts div{padding:9px 16px;text-align:center;border-left:1px solid var(--line-strong)}
+.facts div:first-child{border-left:0}
+.facts dt{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow)}
+.facts dd{margin:3px 0 0;font:600 15px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .club-sec>h2.h{margin-bottom:22px}
 .club-sec>.prose,.club-sec>.goals,.club-sec>.rows{max-width:860px}
 .club-sec>.prose+.goals,.club-sec>.prose+.rows,.club-sec>.goals+.rows{margin-top:22px}
@@ -538,7 +539,7 @@ button.coach-head{cursor:pointer}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 @media (max-width:1100px){.grid.four{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.grid.four{grid-template-columns:1fr}.rw{flex-direction:column;gap:4px}.rw-v{max-width:none;text-align:left}.brand-logo{width:32px;height:32px}.facts div{flex:1 1 40%}}
+@media (max-width:640px){.grid.four{grid-template-columns:1fr}.rw{flex-direction:column;gap:4px}.rw-v{max-width:none;text-align:left}.brand-logo{width:32px;height:32px}.facts{grid-auto-flow:row;grid-auto-columns:1fr;width:100%}.facts div{border-left:0;border-top:1px solid var(--line-strong);padding:6px 12px}.facts div:first-child{border-top:0}}
 /* Phone and tablet menu: it scrolls when it is taller than the screen */
 @media (max-width:1100px){
 .site-header{max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
