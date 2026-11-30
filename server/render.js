@@ -54,7 +54,7 @@ const LISTS = {
   // Dnamo Football Club home page
   'club.ticker': (c) => c.home && Array.isArray(c.home.ticker) ? c.home.ticker.map((v) => `<span>${esc(v)}</span>`).join('').repeat(2) : undefined,
   'club.levels': (c) => c.home && Array.isArray(c.home.levels) ? c.home.levels.map((l, i) =>
-    `<a class="card d" href="${esc(l.href)}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3 class="h">${esc(l.title)}</h3><p>${esc(l.text)}</p><span class="more">Explore more <span class="arr" aria-hidden="true">&rarr;</span></span></a>`).join('') : undefined,
+    `<a class="card d lv" href="${esc(l.href)}"><span class="lv-top"><span class="lv-n">${String(i + 1).padStart(2, '0')}</span>${l.age ? `<span class="lv-age">${esc(l.age)}</span>` : ''}</span><h3 class="h">${esc(l.title)}</h3><p>${esc(l.text)}</p><span class="more">Explore more <span class="arr" aria-hidden="true">&rarr;</span></span></a>`).join('') : undefined,
 };
 
 // The home page's background video. A YouTube or Vimeo link becomes a muted, looping

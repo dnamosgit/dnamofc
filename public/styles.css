@@ -450,7 +450,17 @@ h2.h,.band h2.h{font-size:28px}
 .gallery.insta img{aspect-ratio:1;border-radius:0;transition:transform .4s ease}
 .gallery.insta a:hover img,.gallery.insta a:focus-visible img{transform:scale(1.04)}
 .grid.four{grid-template-columns:repeat(4,1fr)}
-.levels-intro{max-width:760px;margin:16px 0 44px;opacity:.8}
+.levels-intro{max-width:760px;margin:16px 0 36px;opacity:.8}
+/* Club levels: compact cards, each with its ages */
+.grid.levels{grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
+.card.lv{display:flex;flex-direction:column;padding:18px 18px 16px}
+.lv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.lv-n{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:var(--num)}
+.lv-age{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(235,35,35,.2);color:#ffb3b3;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.card.lv h3.h{font-size:22px;margin:12px 0 6px}
+.card.lv p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.card.lv .more{margin-top:auto;font-size:13.5px}
+@media (max-width:640px){.grid.levels{grid-template-columns:1fr}.card.lv{padding:16px}.card.lv p{margin-bottom:10px}}
 .levels-intro p{margin:0 0 12px}
 /* The program ticker under the home photo: a black strip, words centred in it, fading out at both ends */
 .marquee.mq-dark{position:relative;padding:22px 0;background:#000;-webkit-mask-image:none;mask-image:none}

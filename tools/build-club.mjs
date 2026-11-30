@@ -98,7 +98,7 @@ write('index.html', HOME.title, HOME.description, 'home', `<section class="dark"
     <p class="eyebrow" data-t="home.levelsEyebrow">${esc(h.levelsEyebrow)}</p>
     <h2 class="h" data-t="home.levelsTitle">${esc(h.levelsTitle)}</h2>
     <div class="levels-intro" data-p="home.levelsIntro">${h.levelsIntro.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="grid four" data-list="club.levels">${h.levels.map((l, i) => `<a class="card d" href="${esc(l.href)}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3 class="h">${esc(l.title)}</h3><p>${esc(l.text)}</p><span class="more">Explore more <span class="arr" aria-hidden="true">&rarr;</span></span></a>`).join('')}</div>
+    <div class="grid levels" data-list="club.levels">${h.levels.map((l, i) => `<a class="card d lv" href="${esc(l.href)}"><span class="lv-top"><span class="lv-n">${String(i + 1).padStart(2, '0')}</span>${l.age ? `<span class="lv-age">${esc(l.age)}</span>` : ''}</span><h3 class="h">${esc(l.title)}</h3><p>${esc(l.text)}</p><span class="more">Explore more <span class="arr" aria-hidden="true">&rarr;</span></span></a>`).join('')}</div>
   </div>
 </section>
 <section class="band">
