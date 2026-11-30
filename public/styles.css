@@ -472,7 +472,12 @@ h2.h,.band h2.h{font-size:28px}
 .club-sec.ctr .club-btns{justify-content:center}
 .grid.cols .card.d{display:flex;flex-direction:column}
 .grid.cols .card.d>p:not(.lv-age){flex:1}
-.grid.cols .card.d .more{margin-top:18px}
+.grid.cols{gap:16px}
+.grid.cols .card.d{padding:18px 20px}
+.grid.cols .card.d .num{font-size:30px}
+.grid.cols .card.d h3.h{font-size:21px;margin:8px 0 4px}
+.grid.cols .card.d>p:not(.lv-age){font-size:14px;line-height:1.5;margin:0}
+.grid.cols .card.d .more{margin-top:12px;font-size:13.5px}
 .card.lv h3.h{font-size:22px;margin:12px 0 6px}
 .card.lv p{margin:0 0 14px;font-size:14px;line-height:1.5}
 .card.lv > p:not(.lv-age):not(.lv-expect){flex:1}
