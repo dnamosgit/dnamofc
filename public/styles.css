@@ -456,10 +456,29 @@ h2.h,.band h2.h{font-size:28px}
 .card.lv{display:flex;flex-direction:column;padding:18px 18px 16px}
 .lv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
 .lv-n{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:var(--num)}
-.lv-age{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(235,35,35,.2);color:#ffb3b3;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+/* The ages sit under the name: small capitals with a short red mark in front, quiet and easy to read on the dark card */
+.card.d p.lv-age{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;line-height:1.3;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.card.d p.lv-age::before,.card.d p.lv-age::after{content:"";flex:none;width:10px;height:2px;border-radius:2px;background:var(--red)}
+.card.d p.lv-expect{margin:0 0 14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.62)}
+/* An overview page's cards: balanced rows on a computer (never one card alone), all the same height, with the link level across */
+@media (min-width:1100px){.grid.cols{grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr}}
+@media (min-width:641px) and (max-width:1099px){.grid.cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}}
+/* Sections under an overview page's cards are centred, with the table kept readable */
+.club-sec.ctr{text-align:center}
+.club-sec.ctr>.prose,.club-sec.ctr>.goals,.club-sec.ctr>.rows{margin-left:auto;margin-right:auto}
+.club-sec.ctr>.prose{max-width:640px}
+.club-sec.ctr>.rows{max-width:760px;text-align:left}
+.club-sec.ctr>.goals{width:fit-content;max-width:100%;text-align:left}
+.club-sec.ctr .club-btns{justify-content:center}
+.grid.cols .card.d{display:flex;flex-direction:column}
+.grid.cols .card.d>p:not(.lv-age){flex:1}
+.grid.cols .card.d .more{margin-top:18px}
 .card.lv h3.h{font-size:22px;margin:12px 0 6px}
 .card.lv p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.card.lv > p:not(.lv-age):not(.lv-expect){flex:1}
 .card.lv .more{margin-top:auto;font-size:13.5px}
+/* Five level cards on a tablet: three on the first row, two wider ones under them, so none is left alone */
+@media (min-width:641px) and (max-width:1099px){.grid.levels:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.grid.levels:has(>:nth-child(5):last-child)>.card{grid-column:span 2}.grid.levels:has(>:nth-child(5):last-child)>.card:nth-child(n+4){grid-column:span 3}}
 @media (max-width:640px){.grid.levels{grid-template-columns:1fr}.card.lv{padding:16px}.card.lv p{margin-bottom:10px}}
 .levels-intro p{margin:0 0 12px}
 /* The program ticker under the home photo: a black strip, words centred in it, fading out at both ends */
