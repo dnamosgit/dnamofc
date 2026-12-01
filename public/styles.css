@@ -496,6 +496,11 @@ h2.h,.band h2.h{font-size:28px}
 .pagehero{--fg:#fff;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(56vh,480px);background:#0b0b0b;color:#fff}
 .pagehero.plain{min-height:300px;background:radial-gradient(120% 140% at 0% 100%,#3a0d0d,#0b0b0b 60%)}
 .pagehero img{position:absolute;left:0;top:-10%;z-index:-2;width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--drift,0px),0);will-change:transform}
+.pagehero .ph-vid{position:absolute;inset:0;z-index:-2;overflow:hidden;container-type:size;background:#0b0b0b}
+.pagehero .ph-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.pagehero .ph-vid iframe{--ar:1.7778;position:absolute;top:50%;left:50%;width:max(100%,calc(100vh * var(--ar)));height:max(100%,calc(100vw / var(--ar)));transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none}
+@supports (width:1cqw){.pagehero .ph-vid iframe{width:max(100cqw,calc(100cqh * var(--ar)));height:max(100cqh,calc(100cqw / var(--ar)))}}
+@media (prefers-reduced-motion:reduce){.pagehero .ph-vid{display:none}}
 .pagehero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,rgba(0,0,0,.15)),linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
 .ph-in{width:100%;padding-top:130px;padding-bottom:44px}
 /* Banner heights chosen in the admin (standard is the rule above) */
