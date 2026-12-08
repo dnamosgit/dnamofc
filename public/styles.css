@@ -654,3 +654,44 @@ button.coach-head{cursor:pointer}
 .dh-screen .dh-logo{width:70.83%;height:70.83%;left:14.585%;top:14.585%;border-radius:50%}
 @keyframes dh-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.dh-screen .dh-ring{animation:none}.dh-screen .dh-stack{transition:opacity .6s ease}}
+
+/* Fees page: jump buttons that stay in reach, and prices as centred cards */
+.fee-jump{position:sticky;top:var(--hdr-h,69px);z-index:15;background:var(--hdr);color:var(--fg);border-bottom:1px solid var(--hdr-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fee-jump>div{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.fee-jump .sub{flex:0 0 auto;display:flex;align-items:center;text-decoration:none}
+section[id]:has(.fees),section[id]:has(.fee-folds),section[id]:has(.fee-tiles){scroll-margin-top:calc(var(--hdr-h,69px) + 56px)}
+.fees{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1080px;margin:28px auto 0;padding:0;list-style:none}
+.fee{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;flex:0 1 252px;padding:24px 18px 20px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.fee::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--red);transform:scaleX(0);transition:transform .3s ease}
+.fee:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 18px 36px rgba(0,0,0,.18)}
+.fee:hover::before,.fee.main::before{transform:scaleX(1)}
+.fee-ic{display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%;background:rgba(235,35,35,.1);color:var(--red);transition:background-color .25s ease,color .25s ease,transform .25s ease}
+.fee-ic svg{width:24px;height:24px}
+.fee:hover .fee-ic,.fee.main .fee-ic{background:var(--red);color:#fff}
+.fee:hover .fee-ic{transform:scale(1.08) rotate(-6deg)}
+.fee h3{margin:0;font-size:15px;line-height:1.3}
+.fee p{margin:0}
+.fee .fee-tag{margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fee .fee-price{margin:14px 0 2px}
+.fee-amt{display:block;font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:700;line-height:1.05}
+.fee-amt.word{font-size:27px;text-transform:uppercase}
+.fee-per{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.fee .fee-note{margin-top:12px;padding-top:12px;width:100%;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.fee-photo{display:block;width:100%;max-width:760px;height:260px;margin:0 auto 28px;object-fit:cover;border-radius:18px}
+.fee-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:980px;margin:24px auto;padding:0;list-style:none}
+.fee-tiles li{flex:0 1 300px;padding:16px 18px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:14px;font-size:13.5px;line-height:1.5}
+.fee-tiles strong{display:block;margin-bottom:4px;color:var(--fg);font-size:14.5px}
+.fee-folds{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:24px auto 0}
+.fee-fold{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fee-fold summary{position:relative;padding:16px 46px;font-weight:700;cursor:pointer;list-style:none}
+.fee-fold summary::-webkit-details-marker{display:none}
+.fee-fold summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--red)}
+.fee-fold[open] summary::after{content:"\2212"}
+.fee-fold ul{margin:0;padding:0 22px 8px;list-style:none}
+.fee-fold li{padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.fee-fold strong{color:var(--fg)}
+@media (max-width:640px){.fees{gap:10px;margin-top:20px}.fee{flex:1 1 calc(50% - 5px);max-width:100%;padding:18px 10px 14px}.fee-amt{font-size:32px}.fee-amt.word{font-size:21px}.fee-photo{height:200px}.fee-tiles li{flex-basis:100%}}
+@media (max-width:359px){.fee{flex-basis:100%}}
+/* five or six prices make two even rows; the introduction sits close to the jump buttons */
+.fees.n5,.fees.n6{max-width:790px}
+main>.club-top:has(+.fee-jump){padding-bottom:32px}

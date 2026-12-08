@@ -189,6 +189,30 @@
     heroVideo.pause();
   }
 
+  /* Fees page: the jump buttons sit under the header, and the one for the block being read is lit */
+  var feeJump = document.querySelector('.fee-jump');
+  if (feeJump) {
+    var header = document.querySelector('.site-header');
+    var feeLinks = [].slice.call(feeJump.querySelectorAll('a'));
+    var feeSpy = function () {
+      var top = header ? header.offsetHeight : 69;
+      document.documentElement.style.setProperty('--hdr-h', top + 'px');
+      var now = null;
+      feeLinks.forEach(function (a) {
+        var s = document.getElementById(a.getAttribute('href').slice(1));
+        if (s && s.getBoundingClientRect().top <= top + 140) now = a;
+      });
+      feeLinks.forEach(function (a) { a.classList.toggle('on', a === now); });
+      if (now) {
+        var row = now.parentNode;
+        row.scrollLeft = now.offsetLeft - (row.clientWidth - now.offsetWidth) / 2;
+      }
+    };
+    window.addEventListener('scroll', feeSpy, { passive: true });
+    window.addEventListener('resize', feeSpy);
+    feeSpy();
+  }
+
   /* Back to top button, shown after scrolling down */
   var totop = document.createElement('button');
   totop.type = 'button';
