@@ -625,9 +625,9 @@ button.coach-head{cursor:pointer}
 [data-site="club"] .navbox{align-items:stretch}
 [data-site="club"] .navbox .btn{align-self:flex-start}
 [data-site="club"] .navdrop{display:flex;flex-wrap:wrap;align-items:center}
-[data-site="club"] .navdrop>.nav{flex:1}
-[data-site="club"] .droptoggle{position:relative;flex:none;width:44px;height:34px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-[data-site="club"] .droptoggle::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-6px 0 0 -4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+[data-site="club"] .navdrop>.nav{flex:none}
+[data-site="club"] .droptoggle{position:relative;flex:none;width:36px;height:34px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+[data-site="club"] .droptoggle::before{content:"";position:absolute;left:4px;top:50%;width:8px;height:8px;margin:-6px 0 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
 [data-site="club"] .navdrop.open .droptoggle::before{transform:rotate(225deg);margin-top:-2px}
 [data-site="club"] .dropmenu{display:none;flex-basis:100%}
 [data-site="club"] .navdrop.open .dropmenu{display:flex}
