@@ -695,3 +695,9 @@ section[id]:has(.fees),section[id]:has(.fee-folds),section[id]:has(.fee-tiles){s
 /* five or six prices make two even rows; the introduction sits close to the jump buttons */
 .fees.n5,.fees.n6{max-width:790px}
 main>.club-top:has(+.fee-jump){padding-bottom:32px}
+/* "Fees" buttons without a price group of their own land on the jump buttons */
+.fee-anchor{display:block;scroll-margin-top:var(--hdr-h,69px)}
+/* Resources: the partner's details beside the photo, which keeps its own shape so nobody is cut off */
+.club-top.merged.beside{align-items:start}
+.club-top.merged.beside .shot{height:auto;min-height:0;align-self:start;width:100%}
+.club-top.beside .prose{margin-bottom:18px}
