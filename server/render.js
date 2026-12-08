@@ -71,14 +71,20 @@ function playerHtml(url, poster, ratio) {
   return `<video src="${esc(url)}" poster="${esc(poster)}" autoplay muted loop playsinline preload="metadata"></video>`;
 }
 
-const stillHtml = (poster) => `<img src="${esc(poster)}" alt="" style="animation:none;opacity:1">`;
+// The still under a video: its first frame, so the picture blends into the moving one.
+// A phone video has its own first frame; the browser downloads only the one that fits the screen
+// (the same 700px line script.js uses to choose the video).
+const stillHtml = (poster, phonePoster) => {
+  const img = `<img class="still" src="${esc(poster)}" alt="" style="animation:none;opacity:1">`;
+  return phonePoster ? `<picture><source media="(max-width: 700px)" srcset="${esc(phonePoster)}">${img}</picture>` : img;
+};
 
 // One video for every screen: the picture, then the player.
 const videoHtml = (url, poster, ratio) => stillHtml(poster) + playerHtml(url, poster, ratio);
 
 // A separate video for phones: both players wait inside <template> tags, which load nothing.
 // script.js puts the right one in place for the screen, so a visitor only downloads one.
-const twoVideosHtml = (desktop, phone, poster, ratios) => stillHtml(poster)
+const twoVideosHtml = (desktop, phone, poster, ratios, phonePoster) => stillHtml(poster, phonePoster)
   + `<template data-hero="desktop">${playerHtml(desktop, poster, ratios.video)}</template><template data-hero="phone">${playerHtml(phone, poster, ratios.videoPhone)}</template>`;
 
 export function render(response, saved, pathname, popups = [], tpl, live = null) {
@@ -151,7 +157,7 @@ export function render(response, saved, pathname, popups = [], tpl, live = null)
     const phone = saved.home.videoPhone;
     rw.on('.heromedia', { element(el) {
       const ratios = (live && live.ratios) || {};
-      el.setInnerContent(phone ? twoVideosHtml(saved.home.video, phone, poster, ratios) : videoHtml(saved.home.video, poster, ratios.video), { html: true });
+      el.setInnerContent(phone ? twoVideosHtml(saved.home.video, phone, poster, ratios, saved.home.posterPhone) : videoHtml(saved.home.video, poster, ratios.video), { html: true });
     } });
   } else if (photos && photos.extra && photos.extra.length) {
     // Photos added to the slideshow follow the built-in slides

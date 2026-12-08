@@ -183,6 +183,8 @@ figure.card::before{content:"\201C";display:block;height:44px;font:700 96px/.85 
 .heromedia img:nth-child(2){object-position:42% 50%}
 .heromedia img:nth-child(3){object-position:50% 50%}
 .heromedia img:nth-child(4){object-position:32% 50%}
+/* The still under a video is framed exactly as the player is (centred, same slight zoom), so nothing jumps when it starts */
+.heromedia img.still{object-position:50% 50%;transform:scale(1.02)}
 .heroph{position:absolute;inset:0;border-radius:0;align-items:flex-start;justify-content:flex-end;padding:96px 32px;color:#9a9a9a;background:radial-gradient(1100px 680px at 76% 34%,rgba(235,35,35,.38),transparent 62%),linear-gradient(160deg,#2b2b2b,#050505)}
 /* Scrim: keeps the text readable over any footage */
 .hero2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.4) 50%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.72),transparent 42%)}
